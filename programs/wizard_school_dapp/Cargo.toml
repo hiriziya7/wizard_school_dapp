@@ -1,0 +1,51 @@
+# ===== GUIDE START =====
+# GUIDE: WHAT THIS FILE IS - This is the Rust package configuration for the Anchor program. Cargo uses it to build the on-chain code.
+# GUIDE: WHAT YOU CHANGE HERE -
+# GUIDE: - TO ADAPT: change package metadata when renaming or describing a different program.
+# GUIDE: - TO ADAPT: add Rust dependencies here when on-chain code needs another crate.
+# GUIDE: - TO ADAPT: keep Anchor feature settings unless you know the deployment target needs something different.
+# GUIDE: HOW IT CONNECTS - `programs/wizard_school_dapp/src/lib.rs` is compiled using this package.
+# GUIDE: HOW IT CONNECTS - The workspace settings it inherits live in `Cargo.toml` at the repo root.
+# ===== GUIDE END =====
+# GUIDE: Package metadata identifies this Rust crate to Cargo and Anchor.
+[package]
+name = "wizard_school_dapp"
+version = "0.1.0"
+description = "Created with Anchor"
+edition.workspace = true
+rust-version.workspace = true
+
+# GUIDE: `cdylib` is required for the Solana deployable binary, while `lib` lets tests import the program as Rust code.
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "wizard_school_dapp"
+
+# GUIDE: These Anchor features control build modes such as CPI clients and IDL generation.
+# GUIDE: TO ADAPT: most beginner projects leave these alone and add app behavior in `src/lib.rs` instead.
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+
+# GUIDE: On-chain code depends on `anchor-lang` for macros like `#[program]`, `#[account]`, and `require!`.
+[dependencies]
+anchor-lang = "1.1.1"
+
+# GUIDE: These crates are only for Rust tests, including `programs/wizard_school_dapp/tests/test_initialize.rs`.
+[dev-dependencies]
+litesvm = "0.10.0"
+solana-message = "3.0.1"
+solana-transaction = "3.0.2"
+solana-signer = "3.0.0"
+solana-keypair = "3.0.1"
+
+
+# GUIDE: This keeps Rust from warning about Solana-specific compile settings that Anchor uses.
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

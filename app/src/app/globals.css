@@ -1,0 +1,39 @@
+/* ===== GUIDE START =====
+GUIDE: WHAT THIS FILE IS - This is the app-wide stylesheet. It loads Tailwind CSS and defines global color and font variables.
+GUIDE: WHAT YOU CHANGE HERE -
+GUIDE: - TO ADAPT: change the CSS variables when a different project needs a different global theme.
+GUIDE: - TO ADAPT: add only truly global styles here; page-specific styling currently lives in `app/src/app/page.tsx`.
+GUIDE: HOW IT CONNECTS - `app/src/app/layout.tsx` imports this file once for the whole Next.js app.
+GUIDE: HOW IT CONNECTS - The font variables come from the font setup in `app/src/app/layout.tsx`.
+===== GUIDE END ===== */
+/* GUIDE: This imports Tailwind's utility classes for the whole app. */
+@import "tailwindcss";
+
+/* GUIDE: These are default light-mode colors. */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+/* GUIDE: These Tailwind theme tokens point at the global variables and fonts. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* GUIDE: If the user's system prefers dark mode, these variables replace the light colors. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* GUIDE: The body applies the current theme colors and a fallback font stack. */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}

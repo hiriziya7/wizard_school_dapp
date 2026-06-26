@@ -1,0 +1,36 @@
+# ===== GUIDE START =====
+# GUIDE: WHAT THIS FILE IS - This is Anchor's project configuration. Anchor uses it to know which program address to deploy, which cluster to use, and which test command to run.
+# GUIDE: WHAT YOU CHANGE HERE -
+# GUIDE: - TO ADAPT: change `[programs.localnet]` when the program id changes.
+# GUIDE: - TO ADAPT: change `[provider] cluster` to switch between localnet, devnet, or mainnet.
+# GUIDE: - TO ADAPT: change `[scripts] test` if your test command moves or needs extra setup.
+# GUIDE: HOW IT CONNECTS - The program address here must match `declare_id!` in `programs/wizard_school_dapp/src/lib.rs`.
+# GUIDE: HOW IT CONNECTS - The frontend network is set separately in `app/src/components/SolanaProviders.tsx`.
+# ===== GUIDE END =====
+# GUIDE: `false` means Anchor may start a local validator for commands that need one.
+skip_local_validator = false
+
+# GUIDE: Toolchain settings can pin Anchor or Solana versions. This project currently uses the defaults.
+[toolchain]
+
+# GUIDE: Feature flags change how Anchor resolves accounts and runs lint checks.
+[features]
+resolution = true
+skip-lint = false
+
+# GUIDE: This maps the localnet deployment name to the program id clients must call.
+[programs.localnet]
+wizard_school_dapp = "DQyZuRjwEAu7S21rSSQSPyfZgjZybtqmkK86zEueVCSj"
+
+# GUIDE: These defaults are used by Anchor CLI commands like `anchor test` and `anchor deploy`.
+# GUIDE: TO ADAPT: switch `cluster` to `devnet` or a mainnet RPC URL when deploying outside local development.
+[provider]
+cluster = "localnet"
+wallet = ".anchor/test-wallet.json"
+
+# GUIDE: Anchor runs this script when you run `anchor test`.
+[scripts]
+test = "npm test"
+
+# GUIDE: Hooks are optional commands Anchor can run around build or deploy steps. There are none configured yet.
+[hooks]

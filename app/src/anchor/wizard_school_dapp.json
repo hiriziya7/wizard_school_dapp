@@ -1,0 +1,598 @@
+{
+  "address": "DQyZuRjwEAu7S21rSSQSPyfZgjZybtqmkK86zEueVCSj",
+  "metadata": {
+    "name": "wizard_school_dapp",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "award_points",
+      "discriminator": [
+        7,
+        146,
+        136,
+        192,
+        102,
+        71,
+        93,
+        106
+      ],
+      "accounts": [
+        {
+          "name": "school",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  99,
+                  104,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "school.authority",
+                "account": "School"
+              }
+            ]
+          },
+          "relations": [
+            "house"
+          ]
+        },
+        {
+          "name": "house",
+          "writable": true
+        },
+        {
+          "name": "event",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  118,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "school"
+              },
+              {
+                "kind": "account",
+                "path": "school.event_count",
+                "account": "School"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "school"
+          ]
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "reason",
+          "type": "string"
+        },
+        {
+          "name": "professor",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "close_competition",
+      "discriminator": [
+        49,
+        166,
+        127,
+        67,
+        43,
+        108,
+        132,
+        96
+      ],
+      "accounts": [
+        {
+          "name": "school",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  99,
+                  104,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "school.authority",
+                "account": "School"
+              }
+            ]
+          },
+          "relations": [
+            "winning_house"
+          ]
+        },
+        {
+          "name": "winning_house"
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "school"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "create_house",
+      "discriminator": [
+        11,
+        92,
+        141,
+        8,
+        128,
+        45,
+        64,
+        89
+      ],
+      "accounts": [
+        {
+          "name": "school",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  99,
+                  104,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "school.authority",
+                "account": "School"
+              }
+            ]
+          }
+        },
+        {
+          "name": "house",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  104,
+                  111,
+                  117,
+                  115,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "school"
+              },
+              {
+                "kind": "arg",
+                "path": "name"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "school"
+          ]
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "deduct_points",
+      "discriminator": [
+        220,
+        164,
+        202,
+        189,
+        235,
+        151,
+        125,
+        245
+      ],
+      "accounts": [
+        {
+          "name": "school",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  99,
+                  104,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "school.authority",
+                "account": "School"
+              }
+            ]
+          },
+          "relations": [
+            "house"
+          ]
+        },
+        {
+          "name": "house",
+          "writable": true
+        },
+        {
+          "name": "event",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  118,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "school"
+              },
+              {
+                "kind": "account",
+                "path": "school.event_count",
+                "account": "School"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "school"
+          ]
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "reason",
+          "type": "string"
+        },
+        {
+          "name": "professor",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "initialize_school",
+      "discriminator": [
+        143,
+        96,
+        246,
+        21,
+        93,
+        250,
+        28,
+        111
+      ],
+      "accounts": [
+        {
+          "name": "school",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  99,
+                  104,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "House",
+      "discriminator": [
+        21,
+        145,
+        94,
+        109,
+        254,
+        199,
+        210,
+        151
+      ]
+    },
+    {
+      "name": "PointEvent",
+      "discriminator": [
+        64,
+        53,
+        76,
+        90,
+        73,
+        207,
+        224,
+        175
+      ]
+    },
+    {
+      "name": "School",
+      "discriminator": [
+        44,
+        201,
+        32,
+        239,
+        127,
+        232,
+        21,
+        86
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "EmptyName",
+      "msg": "Name cannot be empty."
+    },
+    {
+      "code": 6001,
+      "name": "NameTooLong",
+      "msg": "Name exceeds the maximum length."
+    },
+    {
+      "code": 6002,
+      "name": "Unauthorized",
+      "msg": "Only the school authority can perform this action."
+    },
+    {
+      "code": 6003,
+      "name": "ReasonTooLong",
+      "msg": "Reason exceeds the maximum length."
+    },
+    {
+      "code": 6004,
+      "name": "ProfTooLong",
+      "msg": "Professor name exceeds the maximum length."
+    },
+    {
+      "code": 6005,
+      "name": "BadAmount",
+      "msg": "Point amount must be positive and within bounds."
+    },
+    {
+      "code": 6006,
+      "name": "Closed",
+      "msg": "The competition is closed; no further point changes."
+    },
+    {
+      "code": 6007,
+      "name": "HouseWrongSchool",
+      "msg": "This house does not belong to the supplied school."
+    },
+    {
+      "code": 6008,
+      "name": "Overflow",
+      "msg": "Points total would overflow."
+    },
+    {
+      "code": 6009,
+      "name": "Underflow",
+      "msg": "Points total would go below zero."
+    }
+  ],
+  "types": [
+    {
+      "name": "House",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "school",
+            "type": "pubkey"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "points",
+            "type": "u64"
+          },
+          {
+            "name": "events_count",
+            "type": "u32"
+          },
+          {
+            "name": "created_at",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PointEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "school",
+            "type": "pubkey"
+          },
+          {
+            "name": "house",
+            "type": "pubkey"
+          },
+          {
+            "name": "points_delta",
+            "type": "i64"
+          },
+          {
+            "name": "reason",
+            "type": "string"
+          },
+          {
+            "name": "professor",
+            "type": "string"
+          },
+          {
+            "name": "created_at",
+            "type": "i64"
+          },
+          {
+            "name": "event_index",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "School",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "is_closed",
+            "type": "bool"
+          },
+          {
+            "name": "house_count",
+            "type": "u32"
+          },
+          {
+            "name": "event_count",
+            "type": "u64"
+          },
+          {
+            "name": "winning_house",
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}
